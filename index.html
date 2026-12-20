@@ -6,9 +6,6 @@
   <title>Elizaveta Platitsyna — E-Portfolio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      scroll-behavior: smooth;
-    }
     body {
       font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: #f0f2f5;
@@ -17,33 +14,42 @@
       padding: 20px 15px 40px;
     }
 
-    /* Навигационная панель */
+    /* Кликабельные вкладки разделов */
     .navbar {
       max-width: 850px;
       margin: 0 auto 16px;
       background: #1b365d;
-      padding: 12px 20px;
+      padding: 10px 16px;
       border-radius: 8px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px 16px;
+      gap: 8px;
       position: sticky;
       top: 10px;
       z-index: 100;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
-    .navbar a {
+    .nav-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #ffffff;
-      text-decoration: none;
+      font-family: inherit;
       font-size: 13.5px;
       font-weight: 500;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 5px;
-      transition: background 0.2s;
+      cursor: pointer;
+      transition: all 0.2s;
     }
-    .navbar a:hover {
+    .nav-btn:hover {
       background: rgba(255, 255, 255, 0.18);
+    }
+    .nav-btn.active {
+      background: #ffffff;
+      color: #1b365d;
+      font-weight: 700;
+      border-color: #ffffff;
     }
 
     .page {
@@ -90,10 +96,11 @@
     .contacts a { color: #006699; text-decoration: none; }
     .contacts a:hover { text-decoration: underline; }
 
-    /* Отступ сверху при переходе по якорной ссылке, чтобы меню не закрывало заголовок */
     section {
       margin-bottom: 26px;
-      scroll-margin-top: 70px;
+    }
+    section.hidden {
+      display: none;
     }
     h2 {
       font-size: 16px;
@@ -137,21 +144,21 @@
       .header { flex-direction: column; text-align: center; }
       .contacts { justify-content: center; }
       .grid-2 { grid-template-columns: 1fr; }
-      section { scroll-margin-top: 110px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Кликабельное меню разделов -->
+  <!-- Кликабельные кнопки переключения разделов -->
   <nav class="navbar">
-    <a href="#objective">Objective</a>
-    <a href="#qualifications">Qualifications &amp; Achievements</a>
-    <a href="#education">Education</a>
-    <a href="#experience">Experience</a>
-    <a href="#coursework">Coursework</a>
-    <a href="#skills">Skills</a>
-    <a href="#references">References</a>
+    <button class="nav-btn active" onclick="openTab('all', this)">All (Full CV)</button>
+    <button class="nav-btn" onclick="openTab('objective', this)">Objective</button>
+    <button class="nav-btn" onclick="openTab('qualifications', this)">Qualifications &amp; Achievements</button>
+    <button class="nav-btn" onclick="openTab('education', this)">Education</button>
+    <button class="nav-btn" onclick="openTab('experience', this)">Experience</button>
+    <button class="nav-btn" onclick="openTab('coursework', this)">Coursework</button>
+    <button class="nav-btn" onclick="openTab('skills', this)">Skills</button>
+    <button class="nav-btn" onclick="openTab('references', this)">References</button>
   </nav>
 
   <div class="page">
@@ -169,14 +176,14 @@
       </div>
     </div>
 
-    <section id="objective">
+    <section id="objective" class="cv-section">
       <h2>Career Objective</h2>
       <p style="font-size: 14.5px;">
         Looking to join a multi-disciplinary team of engineers in designing and constructing pipeline systems, specializing in oil and gas supply and transportation of petroleum products.
       </p>
     </section>
 
-    <section id="qualifications">
+    <section id="qualifications" class="cv-section">
       <h2>Qualifications &amp; Achievements</h2>
       <ul>
         <li><strong>Operator of a Gas Distribution Station</strong> (qualified specialist)</li>
@@ -188,7 +195,7 @@
       </ul>
     </section>
 
-    <section id="education">
+    <section id="education" class="cv-section">
       <h2>Education</h2>
       <div class="entry">
         <div class="entry-top">
@@ -206,7 +213,7 @@
       </div>
     </section>
 
-    <section id="experience">
+    <section id="experience" class="cv-section">
       <h2>Practical Experience</h2>
       <div class="entry">
         <div class="entry-top">
@@ -230,7 +237,7 @@
       </div>
     </section>
 
-    <section id="coursework">
+    <section id="coursework" class="cv-section">
       <h2>Relevant Coursework</h2>
       <ul>
         <li>Wastewater Disposal and Treatment Facilities for Oil and Petroleum Products Transportation and Storage Facilities</li>
@@ -241,7 +248,7 @@
       </ul>
     </section>
 
-    <section id="skills">
+    <section id="skills" class="cv-section">
       <h2>Skills, Languages &amp; Interests</h2>
       <div class="grid-2">
         <div class="box">
@@ -263,13 +270,30 @@
       </div>
     </section>
 
-    <section id="references" style="margin-bottom: 0;">
+    <section id="references" class="cv-section" style="margin-bottom: 0;">
       <h2>References</h2>
       <p style="font-size: 14.5px;">
         <strong>Gorohova Nataliya Vyacheslavovna</strong> — Associate Professor of Modern Language Department, Gubkin University
       </p>
     </section>
   </div>
+
+  <script>
+    function openTab(sectionId, btn) {
+      const buttons = document.querySelectorAll('.nav-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const sections = document.querySelectorAll('.cv-section');
+      sections.forEach(sec => {
+        if (sectionId === 'all' || sec.id === sectionId) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+  </script>
 
 </body>
 </html>
