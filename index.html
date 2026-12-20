@@ -1,218 +1,393 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elizaveta Platitsyna — e-Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elizaveta Platitsyna — E-Portfolio & CV</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --accent: #0f4c81;
-      --border: #e2e8f0;
+      --primary: #1b365d;
+      --accent: #0077b6;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --sidebar-bg: #eef2f6;
+      --text: #2b2d42;
+      --muted: #5c677d;
+      --border: #d9e2ec;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+    }
+
+    body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      padding: 24px 16px;
     }
+
     .container {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    header {
-      background: var(--accent);
-      color: #fff;
-      padding: 36px 32px;
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--card-bg);
       border-radius: 12px;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 310px 1fr;
     }
-    .avatar {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
+
+    /* Левая колонка */
+    .sidebar {
+      background-color: var(--sidebar-bg);
+      padding: 32px 24px;
+      border-right: 1px solid var(--border);
+    }
+
+    .photo-wrapper {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .photo-wrapper img {
+      width: 180px;
+      height: 220px;
       object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.15);
-      flex-shrink: 0;
+      border-radius: 10px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
-    .header-info { flex: 1; min-width: 240px; }
-    header h1 { margin: 0 0 8px; font-size: 2rem; }
-    header p { margin: 4px 0; opacity: 0.92; }
-    nav {
+
+    .sidebar-section {
+      margin-bottom: 26px;
+    }
+
+    .sidebar-section h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .contact-list, .sidebar-list {
+      list-style: none;
+      font-size: 0.92rem;
+    }
+
+    .contact-list li {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .contact-list a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    .sidebar-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .sidebar-list li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 6px;
     }
-    nav a {
-      text-decoration: none;
-      color: var(--accent);
-      background: var(--card);
+
+    .tag {
+      background: #ffffff;
       border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.9rem;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
       font-weight: 500;
     }
-    nav a:hover { background: var(--accent); color: #fff; }
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 32px;
-      margin-bottom: 20px;
+
+    /* Правая колонка */
+    .main {
+      padding: 36px 36px;
     }
-    h2 {
-      margin-top: 0;
-      color: var(--accent);
+
+    header {
       border-bottom: 2px solid var(--border);
-      padding-bottom: 8px;
-      font-size: 1.35rem;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
     }
-    h3 { margin-bottom: 6px; font-size: 1.1rem; }
-    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
-    .project {
-      border-left: 3px solid var(--accent);
-      padding-left: 16px;
-      margin-bottom: 22px;
+
+    header h1 {
+      font-size: 2.1rem;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 6px;
     }
-    .project ul { margin: 8px 0 0; padding-left: 18px; }
-    .grid {
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section h2 {
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .objective {
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .item {
+      margin-bottom: 18px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .item-date {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: #eef6fb;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .item-subtitle {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .item ul {
+      padding-left: 18px;
+      font-size: 0.94rem;
+    }
+
+    .item ul li {
+      margin-bottom: 4px;
+    }
+
+    .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
-    .ref-card {
+
+    .skill-box {
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px 16px;
+      padding: 14px;
     }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin: 30px 0;
+
+    .skill-box h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .skill-box ul {
+      padding-left: 16px;
+      font-size: 0.9rem;
+    }
+
+    .skill-box ul li {
+      margin-bottom: 4px;
+    }
+
+    .reference {
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .main {
+        padding: 24px 20px;
+      }
     }
   </style>
 </head>
 <body>
+
   <div class="container">
-    <!-- 1. COVER PAGE -->
-    <header id="cover">
-      <img src="photo.jpg" alt="Elizaveta Platitsyna" class="avatar" />
-      <div class="header-info">
+    <!-- ЛЕВАЯ КОЛОНКА -->
+    <aside class="sidebar">
+      <div class="photo-wrapper">
+        <!-- Загрузите ваше фото в репозиторий рядом с index.html и назовите его photo.jpg -->
+        <img src="photo.jpg" alt="Elizaveta Platitsyna">
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Personal Details</h2>
+        <ul class="contact-list">
+          <li><strong>Location:</strong> Moscow, Russia</li>
+          <li><strong>Phone:</strong> <a href="tel:+79061273254">+7 (906) 127 32 54</a></li>
+          <li><strong>Email:</strong> <a href="mailto:platitsynaliza@mail.ru">platitsynaliza@mail.ru</a></li>
+          <li><strong>Date of Birth:</strong> 02.05.2005</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Qualifications & Achievements</h2>
+        <ul class="sidebar-list">
+          <li>Operator of a Gas Distribution Station</li>
+          <li>Professional retraining program «Interpreter in the Field of Professional Communication»</li>
+          <li>Volunteer at «Oil & Gas» Conference (2025)</li>
+          <li>Member of Trade Union Organization</li>
+          <li>Volunteer & Assistant at «Open Doors Day» (2024)</li>
+          <li>Organizer of major University events & adaptation programs for freshmen</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Relevant Coursework</h2>
+        <ul class="sidebar-list">
+          <li>Wastewater Disposal and Treatment Facilities for Oil and Petroleum Products Transportation and Storage Facilities</li>
+          <li>Hydrocarbon Transportation Technology</li>
+          <li>Oil and Petroleum Products Storage Facilities</li>
+          <li>Construction of Oil and Gas Storage Facilities</li>
+          <li>Thermodynamics and Heat Transfer</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Languages</h2>
+        <div class="tags">
+          <span class="tag">Russian (Native)</span>
+          <span class="tag">English (Professional)</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Interests</h2>
+        <div class="tags">
+          <span class="tag">Bicycle Sport</span>
+          <span class="tag">Designing</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ОСНОВНАЯ ЧАСТЬ -->
+    <main class="main">
+      <header>
         <h1>Elizaveta Platitsyna</h1>
-        <p><strong>4th-Year Undergraduate Student — Pipeline Transport Systems &amp; Petroleum Product Supply</strong></p>
-        <p>National University of Oil and Gas «Gubkin University» | Interpreter in the Field of Professional Communication</p>
-        <p>Moscow, Russia • Email: elizaveta.platitsyna@example.com</p>
-      </div>
-    </header>
+        <div class="subtitle">Pipeline Systems Engineering Student • Oil & Gas Supply</div>
+      </header>
 
-    <!-- 2. TABLE OF CONTENTS -->
-    <nav aria-label="Table of Contents">
-      <a href="#resume">1. Functional CV &amp; Career Goals</a>
-      <a href="#works">2. Selected Work Examples</a>
-      <a href="#abilities">3. Abilities &amp; Experience</a>
-      <a href="#awards">4. Qualifications &amp; Achievements</a>
-      <a href="#references">5. References</a>
-    </nav>
+      <section class="section">
+        <h2>Career Objective</h2>
+        <p class="objective">
+          Looking to join a multi-disciplinary team of engineers in designing and constructing pipeline systems, specializing in oil and gas supply and transportation of petroleum products.
+        </p>
+      </section>
 
-    <!-- 3. FUNCTIONAL CV & CAREER GOALS -->
-    <section id="resume">
-      <h2>1. Functional CV &amp; Career Goals</h2>
-      <h3>Career Goals (Next 3–5 Years)</h3>
-      <p>
-        To graduate with a Bachelor's degree in Pipeline Transport Systems and Petroleum Product Supply, leverage my
-        professional qualifications as a Gas Distribution Station Operator and Interpreter in Professional Communication,
-        and build a career in a leading oil and gas company focusing on pipeline operations, storage facilities, and
-        international technical communication.
-      </p>
-      <h3>Education</h3>
-      <ul>
-        <li><strong>Gubkin University (2023 – 2027):</strong> B.Sc. in Pipeline Transport Systems and Petroleum Product Supply (4th Year).</li>
-        <li><strong>Professional Retraining Program:</strong> Interpreter in the Field of Professional Communication (Completed).</li>
-      </ul>
-      <h3>Significant Coursework</h3>
-      <ul>
-        <li>Wastewater Disposal and Treatment Facilities for Oil and Petroleum Products Transportation and Storage Facilities</li>
-        <li>Hydrocarbon Transportation Technology</li>
-        <li>Oil and Petroleum Products Storage Facilities</li>
-        <li>Construction of Oil and Gas Storage Facilities</li>
-        <li>Thermodynamics and Heat Transfer</li>
-      </ul>
-      <h3>Core Skills</h3>
-      <ul>
-        <li><strong>Technical &amp; Operational:</strong> Gas distribution station operations, storage tank design principles, thermal and hydraulic calculations, environmental protection in oil transport.</li>
-        <li><strong>Languages:</strong> Russian (Native), English (Upper-Intermediate / Advanced — Technical &amp; Business).</li>
-        <li><strong>Organizational &amp; Soft Skills:</strong> Cross-cultural communication, technical translation, academic writing, teamwork.</li>
-      </ul>
-    </section>
+      <section class="section">
+        <h2>Experience</h2>
 
-    <!-- 4. WORK EXAMPLES (Based on real coursework & tasks) -->
-    <section id="works">
-      <h2>2. Selected Work Examples</h2>
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Gazprom Transgas Yugorsk</span>
+            <span class="item-date">2026</span>
+          </div>
+          <div class="item-subtitle">Repair Fitter for Installations</div>
+          <ul>
+            <li>Filling out reporting and technical documentation.</li>
+            <li>Maintaining equipment passports and operational records.</li>
+          </ul>
+        </div>
 
-      <div class="project">
-        <h3>Work Example 1: Analysis of Oil and Petroleum Products Storage &amp; Wastewater Treatment Facilities</h3>
-        <div class="meta">Category: University Coursework • 2026</div>
-        <ul>
-          <li><strong>Define Scope:</strong> Study structural layouts, operational safety, and wastewater disposal systems for oil and petroleum product storage facilities.</li>
-          <li><strong>Methodology:</strong> Analyzed regulatory standards, tank farm equipment configurations, and treatment stages for industrial runoff.</li>
-          <li><strong>Results:</strong> Completed practical assignments and technical reports demonstrating understanding of storage facility construction and environmental compliance.</li>
-          <li><strong>Learnings:</strong> Learned how proper tank design and wastewater treatment prevent environmental hazards at petroleum terminals.</li>
-          <li><strong>Your Contribution:</strong> Conducted technical reviews, prepared calculation tables, and presented findings during seminars.</li>
-        </ul>
-      </div>
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Gazprom Transgas Moscow</span>
+            <span class="item-date">2025</span>
+          </div>
+          <div class="item-subtitle">Trainee</div>
+          <ul>
+            <li>Managed daily engineering tasks efficiently while maintaining accuracy and professionalism.</li>
+            <li>Worked effectively with team members to achieve daily operational goals.</li>
+          </ul>
+        </div>
+      </section>
 
-      <div class="project">
-        <h3>Work Example 2: Technical Translation &amp; Terminology Work (Interpreter Retraining Program)</h3>
-        <div class="meta">Category: Professional Retraining Project • 2026</div>
-        <ul>
-          <li><strong>Define Scope:</strong> Translate specialized oil and gas engineering texts between Russian and English and compile domain-specific glossaries.</li>
-          <li><strong>Methodology:</strong> Performed parallel-text analysis, terminology extraction in hydrocarbon transportation and storage, and academic summarization.</li>
-          <li><strong>Results:</strong> Successfully completed the retraining program with a portfolio of accurate technical translations and English executive summaries.</li>
-          <li><strong>Learnings:</strong> Mastered precise English equivalents for Russian pipeline, storage, and thermodynamic terminology.</li>
-          <li><strong>Your Contribution:</strong> Independently translated source materials, edited terminology lists, and defended the final attestation work.</li>
-        </ul>
-      </div>
+      <section class="section">
+        <h2>Education</h2>
 
-      <div class="project">
-        <h3>Work Example 3: Business English Recruitment &amp; Data Reporting Portfolio</h3>
-        <div class="meta">Category: Business English Coursework • 2026</div>
-        <ul>
-          <li><strong>Define Scope:</strong> Develop a complete professional recruitment package (Functional CV, cover letter, recommendation letter, evaluation sheet) and analytical IELTS-style reports.</li>
-          <li><strong>Methodology:</strong> Applied formal business writing standards, structured candidate assessment criteria, and synthesized visual data from tables and process diagrams.</li>
-          <li><strong>Results:</strong> Produced a cohesive collection of formal employment documents and analytical descriptions in English.</li>
-          <li><strong>Learnings:</strong> Improved formal written communication, self-presentation skills, and objective data description.</li>
-          <li><strong>Your Contribution:</strong> Authored all documents, structured the online e-Portfolio, and completed peer evaluation tasks.</li>
-        </ul>
-      </div>
-    </section>
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">National University of Oil and Gas (Gubkin University)</span>
+            <span class="item-date">2023 – 2027</span>
+          </div>
+          <div class="item-subtitle">Bachelor of Science in Oil and Gas Business (Major: Petroleum Products and Gas Supply)</div>
+          <ul>
+            <li>Current GPA: 4.3</li>
+          </ul>
+        </div>
 
-    <!-- 5. ABILITIES & EXTRACURRICULAR EXPERIENCE -->
-    <section id="abilities">
-      <h2>3. Abilities &amp; Extracurricular Experience</h2>
-      <ul>
-        <li><strong>Certified Gas Distribution Station Operator:</strong> Hands-on understanding of gas distribution equipment, safety protocols, and operational monitoring.</li>
-        <li><strong>University Volunteering:</strong> Participated in organizing student events, academic activities, and campus initiatives at Gubkin University.</li>
-        <li><strong>Bilingual Communication:</strong> Able to bridge engineering concepts and English business communication in academic and team settings.</li>
-      </ul>
-    </section>
-
-    <!-- 6. QUALIFICATIONS & ACHIEVEMENTS -->
-    <section id="awards">
-      <h2>4. Qualifications &amp; Achievements</h2>
-      <ul>
-
-     
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">National University of Oil and Gas (Gubkin University)</span>
+            <span class="item-date">2025 – 2027</span>
+          </div>
