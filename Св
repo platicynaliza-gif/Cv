@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elizaveta Platitsyna — e-Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #0f4c81;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 40px 32px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 4px 0; opacity: 0.92; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    nav a:hover { background: var(--accent); color: #fff; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin-top: 0;
+      color: var(--accent);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+      font-size: 1.35rem;
+    }
+    h3 { margin-bottom: 6px; font-size: 1.1rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+    .project {
+      border-left: 3px solid var(--accent);
+      padding-left: 16px;
+      margin-bottom: 22px;
+    }
+    .project ul { margin: 8px 0 0; padding-left: 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .ref-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 30px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header id="cover">
+      <h1>Elizaveta Platitsyna</h1>
+      <p><strong>4th-Year Undergraduate Student — Pipeline Transport Systems &amp; Petroleum Product Supply</strong></p>
+      <p>National University of Oil and Gas «Gubkin University» | Interpreter in Professional Communication Program</p>
+      <p>Moscow, Russia • Email: elizaveta.platitsyna@example.com</p>
+    </header>
+
+    <nav aria-label="Table of Contents">
+      <a href="#resume">1. Resume &amp; Career Goals</a>
+      <a href="#works">2. Selected Work Examples</a>
+      <a href="#abilities">3. Abilities &amp; Experience</a>
+      <a href="#awards">4. Awards &amp; Achievements</a>
+      <a href="#references">5. References</a>
+    </nav>
+
+    <section id="resume">
+      <h2>1. Updated Resume &amp; Career Goals</h2>
+      <h3>Career Goals (Next 3–5 Years)</h3>
+      <p>
+        To graduate with honors in Pipeline Transport Systems, obtain my additional qualification as an Interpreter in
+        Professional Communication, and join a leading international or Russian oil and gas company (such as Transneft or LUKOIL)
+        as a Junior Pipeline Transport Engineer, progressing toward project coordination in energy infrastructure.
+      </p>
+      <h3>Education</h3>
+      <ul>
+        <li><strong>Gubkin University (2023 – 2027):</strong> B.Sc. in Pipeline Transport Systems and Petroleum Product Supply (4th Year).</li>
+        <li><strong>Gubkin University (Additional Qualification):</strong> Interpreter in Professional Communication (Oil &amp; Gas English).</li>
+      </ul>
+      <h3>Core Skills</h3>
+      <ul>
+        <li><strong>Engineering &amp; Technical:</strong> Pipeline hydraulics, petroleum storage &amp; distribution systems, technical documentation analysis.</li>
+        <li><strong>Languages:</strong> Russian (Native), English (Upper-Intermediate / Advanced — Technical &amp; Business).</li>
+        <li><strong>Soft Skills:</strong> Cross-cultural communication, academic writing, teamwork, event organization.</li>
+      </ul>
+    </section>
+
+    <section id="works">
+      <h2>2. Selected Work Examples</h2>
+
+      <div class="project">
+        <h3>Project 1: Hydraulic &amp; Technological Analysis of a Main Oil Pipeline Section</h3>
+        <div class="meta">Category: University Coursework • 2026</div>
+        <ul>
+          <li><strong>Define Scope:</strong> Calculate pressure losses, select pumping equipment, and verify operating regimes for a trunk pipeline segment.</li>
+          <li><strong>Methodology:</strong> Applied fluid mechanics equations, analyzed flow parameters, and modeled steady-state operating modes.</li>
+          <li><strong>Results:</strong> Produced a complete engineering calculation report confirming safe throughput capacity and optimal pump station spacing.</li>
+          <li><strong>Learnings:</strong> Strengthened precision in multi-step engineering calculations and learned how temperature variations impact viscosity.</li>
+          <li><strong>Your Contribution:</strong> Performed all hydraulic calculations, drafted technical schematics, and defended the final report.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h3>Project 2: Technical Translation &amp; Summary of «Smart Technologies in the Oil and Gas Industry»</h3>
+        <div class="meta">Category: Interpreter Retraining Program • 2026</div>
+        <ul>
+          <li><strong>Define Scope:</strong> Translate and summarize industry research on Smart Field optimization and digital monitoring in English.</li>
+          <li><strong>Methodology:</strong> Conducted terminology extraction, bilingual glossary compilation, and structured academic summarization.</li>
+          <li><strong>Results:</strong> Delivered a polished 320-word executive summary and bilingual terminology sheet for oil and gas engineering peers.</li>
+          <li><strong>Learnings:</strong> Improved ability to convey complex Russian petroleum terminology accurately in formal English.</li>
+          <li><strong>Your Contribution:</strong> Independently analyzed the source article, compiled the glossary, and wrote the final English summary.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h3>Project 3: Business English Recruitment Simulation &amp; Corporate Profile Analysis</h3>
+        <div class="meta">Category: Business English Coursework • 2026</div>
+        <ul>
+          <li><strong>Define Scope:</strong> Prepare a complete recruitment package (CV, cover letter, recommendation letter, evaluation sheet, and Transneft company profile).</li>
+          <li><strong>Methodology:</strong> Researched corporate structure, applied HR assessment criteria, and drafted formal business correspondence.</li>
+          <li><strong>Results:</strong> Created a cohesive portfolio of professional recruitment documents tailored to the energy sector.</li>
+          <li><strong>Learnings:</strong> Gained practical insight into employer expectations, structured candidate evaluation, and formal business tone.</li>
+          <li><strong>Your Contribution:</strong> Authored all documents and presented the company profile in English.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="abilities">
+      <h2>3. Abilities &amp; Extracurricular Experience</h2>
+      <ul>
+        <li><strong>University Volunteering:</strong> Assisted in organizing student events, conferences, and campus orientation activities at Gubkin University.</li>
+        <li><strong>Cross-Cultural Peer Support:</strong> Helped peers practice English communication and academic writing for technical subjects.</li>
+        <li><strong>Technical &amp; Digital Literacy:</strong> Experienced in preparing structured reports, technical diagrams, and presentations.</li>
+      </ul>
+    </section>
+
+    <section id="awards">
+      <h2>4. Awards, Certificates &amp; Achievements</h2>
+      <ul>
+        <li><strong>Academic Achievement:</strong> Consistent high academic standing in Pipeline Transport Systems and Business English courses.</li>
+        <li><strong>Volunteering Recognition:</strong> Certificate of Appreciation for active participation in university student initiatives.</li>
+        <li><strong>Professional Retraining:</strong> Ongoing completion of the Interpreter in Professional Communication diploma program.</li>
+      </ul>
+    </section>
+
+    <section id="references">
+      <h2>5. List of References</h2>
+      <div class="grid">
+        <div class="ref-card">
+          <strong>Natalia V. Gorokhova</strong><br />
+          Associate Professor, Department of Foreign Languages<br />
+          Gubkin University<br />
+          <span class="meta">Academic &amp; English Language Supervisor</span>
+        </div>
+        <div class="ref-card">
+          <strong>Department Faculty Advisor</strong><br />
+          Department of Oil and Gas Pipeline Design &amp; Operation<br />
+          Gubkin University<br />
+          <span class="meta">Engineering Coursework Supervisor</span>
+        </div>
+        <div class="ref-card">
+          <strong>Student Volunteering Coordinator</strong><br />
+          Department of Youth Policy &amp; Volunteering<br />
+          Gubkin University<br />
+          <span class="meta">Extracurricular Activities Supervisor</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Elizaveta Platitsyna — Online e-Portfolio
+    </footer>
+  </div>
+</body>
+</html>
