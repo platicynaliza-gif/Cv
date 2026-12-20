@@ -3,391 +3,222 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elizaveta Platitsyna — E-Portfolio & CV</title>
+  <title>Elizaveta Platitsyna — E-Portfolio</title>
   <style>
-    :root {
-      --primary: #1b365d;
-      --accent: #0077b6;
-      --bg: #f4f6f9;
-      --card-bg: #ffffff;
-      --sidebar-bg: #eef2f6;
-      --text: #2b2d42;
-      --muted: #5c677d;
-      --border: #d9e2ec;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 24px 16px;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f0f2f5;
+      color: #1f2937;
+      line-height: 1.55;
+      padding: 30px 15px;
     }
-
-    .container {
-      max-width: 1000px;
+    .page {
+      max-width: 850px;
       margin: 0 auto;
-      background: var(--card-bg);
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 310px 1fr;
+      background: #ffffff;
+      padding: 40px 45px;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      border-top: 6px solid #1b365d;
     }
-
-    /* Левая колонка */
-    .sidebar {
-      background-color: var(--sidebar-bg);
-      padding: 32px 24px;
-      border-right: 1px solid var(--border);
-    }
-
-    .photo-wrapper {
-      text-align: center;
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid #e5e7eb;
       margin-bottom: 24px;
     }
-
-    .photo-wrapper img {
-      width: 180px;
-      height: 220px;
+    .header img {
+      width: 135px;
+      height: 165px;
       object-fit: cover;
-      border-radius: 10px;
-      border: 3px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
     }
-
-    .sidebar-section {
-      margin-bottom: 26px;
+    .header-info h1 {
+      font-size: 28px;
+      color: #1b365d;
+      margin-bottom: 4px;
     }
-
-    .sidebar-section h2 {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary);
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 6px;
+    .header-info .role {
+      font-size: 16px;
+      color: #006699;
+      font-weight: 600;
       margin-bottom: 12px;
     }
-
-    .contact-list, .sidebar-list {
-      list-style: none;
-      font-size: 0.92rem;
-    }
-
-    .contact-list li {
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .contact-list a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .contact-list a:hover {
-      text-decoration: underline;
-    }
-
-    .sidebar-list li {
-      position: relative;
-      padding-left: 14px;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
-    }
-
-    .sidebar-list li::before {
-      content: "•";
-      color: var(--accent);
-      font-weight: bold;
-      position: absolute;
-      left: 0;
-    }
-
-    .tags {
+    .contacts {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 10px 20px;
+      font-size: 14px;
+      color: #4b5563;
     }
-
-    .tag {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--primary);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-
-    /* Правая колонка */
-    .main {
-      padding: 36px 36px;
-    }
-
-    header {
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-    }
-
-    header h1 {
-      font-size: 2.1rem;
-      color: var(--primary);
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      font-size: 1.05rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .section {
-      margin-bottom: 28px;
-    }
-
-    .section h2 {
-      font-size: 1.15rem;
+    .contacts a { color: #006699; text-decoration: none; }
+    .contacts a:hover { text-decoration: underline; }
+    section { margin-bottom: 24px; }
+    h2 {
+      font-size: 16px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--primary);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 6px;
-      margin-bottom: 14px;
+      color: #1b365d;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 5px;
+      margin-bottom: 12px;
     }
-
-    .objective {
-      font-size: 0.98rem;
-      color: var(--text);
-    }
-
-    .item {
-      margin-bottom: 18px;
-    }
-
-    .item:last-child {
-      margin-bottom: 0;
-    }
-
-    .item-header {
+    .entry { margin-bottom: 14px; }
+    .entry-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .item-title {
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--primary);
-    }
-
-    .item-date {
-      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--accent);
-      background: #eef6fb;
-      padding: 2px 8px;
-      border-radius: 4px;
+      color: #111827;
+      font-size: 15px;
     }
-
-    .item-subtitle {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .item ul {
-      padding-left: 18px;
-      font-size: 0.94rem;
-    }
-
-    .item ul li {
-      margin-bottom: 4px;
-    }
-
-    .skills-grid {
+    .date { color: #006699; font-size: 14px; }
+    .sub { font-size: 14px; color: #4b5563; margin-bottom: 4px; }
+    ul { padding-left: 20px; font-size: 14.5px; }
+    li { margin-bottom: 5px; }
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 20px;
     }
-
-    .skill-box {
+    .box {
       background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
     }
-
-    .skill-box h3 {
-      font-size: 0.95rem;
-      color: var(--primary);
-      margin-bottom: 8px;
+    .box h3 {
+      font-size: 14.5px;
+      color: #1b365d;
+      margin-bottom: 6px;
     }
-
-    .skill-box ul {
-      padding-left: 16px;
-      font-size: 0.9rem;
-    }
-
-    .skill-box ul li {
-      margin-bottom: 4px;
-    }
-
-    .reference {
-      background: #f8fafc;
-      border-left: 3px solid var(--accent);
-      padding: 12px 16px;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.94rem;
-    }
-
-    @media (max-width: 768px) {
-      .container {
-        grid-template-columns: 1fr;
-      }
-      .sidebar {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-      .main {
-        padding: 24px 20px;
-      }
+    @media (max-width: 650px) {
+      .page { padding: 24px 20px; }
+      .header { flex-direction: column; text-align: center; }
+      .contacts { justify-content: center; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <div class="container">
-    <!-- ЛЕВАЯ КОЛОНКА -->
-    <aside class="sidebar">
-      <div class="photo-wrapper">
-        <!-- Загрузите ваше фото в репозиторий рядом с index.html и назовите его photo.jpg -->
-        <img src="photo.jpg" alt="Elizaveta Platitsyna">
-      </div>
-
-      <div class="sidebar-section">
-        <h2>Personal Details</h2>
-        <ul class="contact-list">
-          <li><strong>Location:</strong> Moscow, Russia</li>
-          <li><strong>Phone:</strong> <a href="tel:+79061273254">+7 (906) 127 32 54</a></li>
-          <li><strong>Email:</strong> <a href="mailto:platitsynaliza@mail.ru">platitsynaliza@mail.ru</a></li>
-          <li><strong>Date of Birth:</strong> 02.05.2005</li>
-        </ul>
-      </div>
-
-      <div class="sidebar-section">
-        <h2>Qualifications & Achievements</h2>
-        <ul class="sidebar-list">
-          <li>Operator of a Gas Distribution Station</li>
-          <li>Professional retraining program «Interpreter in the Field of Professional Communication»</li>
-          <li>Volunteer at «Oil & Gas» Conference (2025)</li>
-          <li>Member of Trade Union Organization</li>
-          <li>Volunteer & Assistant at «Open Doors Day» (2024)</li>
-          <li>Organizer of major University events & adaptation programs for freshmen</li>
-        </ul>
-      </div>
-
-      <div class="sidebar-section">
-        <h2>Relevant Coursework</h2>
-        <ul class="sidebar-list">
-          <li>Wastewater Disposal and Treatment Facilities for Oil and Petroleum Products Transportation and Storage Facilities</li>
-          <li>Hydrocarbon Transportation Technology</li>
-          <li>Oil and Petroleum Products Storage Facilities</li>
-          <li>Construction of Oil and Gas Storage Facilities</li>
-          <li>Thermodynamics and Heat Transfer</li>
-        </ul>
-      </div>
-
-      <div class="sidebar-section">
-        <h2>Languages</h2>
-        <div class="tags">
-          <span class="tag">Russian (Native)</span>
-          <span class="tag">English (Professional)</span>
-        </div>
-      </div>
-
-      <div class="sidebar-section">
-        <h2>Interests</h2>
-        <div class="tags">
-          <span class="tag">Bicycle Sport</span>
-          <span class="tag">Designing</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- ОСНОВНАЯ ЧАСТЬ -->
-    <main class="main">
-      <header>
+  <div class="page">
+    <div class="header">
+      <img src="photo.jpg" alt="Elizaveta Platitsyna">
+      <div class="header-info">
         <h1>Elizaveta Platitsyna</h1>
-        <div class="subtitle">Pipeline Systems Engineering Student • Oil & Gas Supply</div>
-      </header>
+        <div class="role">Student of Oil and Gas Business • Pipeline Transport Systems</div>
+        <div class="contacts">
+          <span>Moscow, Russia</span>
+          <span>DOB: 02.05.2005</span>
+          <span>Tel: <a href="tel:+79061273254">+7 (906) 127 32 54</a></span>
+          <span>Email: <a href="mailto:platitsynaliza@mail.ru">platitsynaliza@mail.ru</a></span>
+        </div>
+      </div>
+    </div>
 
-      <section class="section">
-        <h2>Career Objective</h2>
-        <p class="objective">
-          Looking to join a multi-disciplinary team of engineers in designing and constructing pipeline systems, specializing in oil and gas supply and transportation of petroleum products.
-        </p>
-      </section>
+    <section>
+      <h2>Career Objective</h2>
+      <p style="font-size: 14.5px;">
+        Looking to join a multi-disciplinary team of engineers in designing and constructing pipeline systems, specializing in oil and gas supply and transportation of petroleum products.
+      </p>
+    </section>
 
-      <section class="section">
-        <h2>Experience</h2>
+    <section>
+      <h2>Qualifications &amp; Achievements</h2>
+      <ul>
+        <li><strong>Operator of a Gas Distribution Station</strong> (qualified specialist)</li>
+        <li><strong>Interpreter in the Field of Professional Communication</strong> — completed professional retraining program</li>
+        <li><strong>Volunteer at «Oil and Gas» Conference</strong> (2025)</li>
+        <li><strong>Assistant &amp; Volunteer at «Open Doors Day»</strong> (2024)</li>
+        <li><strong>Member of «Trade Union Organization»</strong></li>
+        <li><strong>Student Organizer</strong> — organized major University events and adaptation programs for younger courses</li>
+      </ul>
+    </section>
 
-        <div class="item">
-          <div class="item-header">
-            <span class="item-title">Gazprom Transgas Yugorsk</span>
-            <span class="item-date">2026</span>
-          </div>
-          <div class="item-subtitle">Repair Fitter for Installations</div>
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-top">
+          <span>National University of Oil and Gas (Gubkin University)</span>
+          <span class="date">2023 – 2027</span>
+        </div>
+        <div class="sub">Bachelor of Science in Oil and Gas Business (Major: Petroleum Products and Gas Supply) • GPA: 4.3</div>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span>National University of Oil and Gas (Gubkin University)</span>
+          <span class="date">2025 – 2027</span>
+        </div>
+        <div class="sub">Diploma of Interpreter in the Field of Professional Communication</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Practical Experience</h2>
+      <div class="entry">
+        <div class="entry-top">
+          <span>Gazprom Transgas Yugorsk — Repair Fitter for Installations</span>
+          <span class="date">2026</span>
+        </div>
+        <ul>
+          <li>Filling out reporting and technical documentation.</li>
+          <li>Maintaining equipment passports and operational records.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <span>Gazprom Transgas Moscow — Trainee</span>
+          <span class="date">2025</span>
+        </div>
+        <ul>
+          <li>Managed daily engineering tasks efficiently while maintaining accuracy and professionalism.</li>
+          <li>Worked effectively with team members to achieve daily operational goals.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Relevant Coursework</h2>
+      <ul>
+        <li>Wastewater Disposal and Treatment Facilities for Oil and Petroleum Products Transportation and Storage Facilities</li>
+        <li>Hydrocarbon Transportation Technology</li>
+        <li>Oil and Petroleum Products Storage Facilities</li>
+        <li>Construction of Oil and Gas Storage Facilities</li>
+        <li>Thermodynamics and Heat Transfer</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills, Languages &amp; Interests</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Technical &amp; Digital Skills</h3>
           <ul>
-            <li>Filling out reporting and technical documentation.</li>
-            <li>Maintaining equipment passports and operational records.</li>
+            <li><strong>Engineering:</strong> C-PIPE, AutoCAD, Mathcad</li>
+            <li><strong>Programming &amp; Office:</strong> Python (basic), MS Excel, MS Word</li>
+            <li><strong>Design &amp; AI:</strong> Figma, Claude, ChatGPT</li>
+            <li><strong>Soft Skills:</strong> Interpersonal &amp; team communication</li>
           </ul>
         </div>
-
-        <div class="item">
-          <div class="item-header">
-            <span class="item-title">Gazprom Transgas Moscow</span>
-            <span class="item-date">2025</span>
-          </div>
-          <div class="item-subtitle">Trainee</div>
+        <div class="box">
+          <h3>Languages &amp; Interests</h3>
           <ul>
-            <li>Managed daily engineering tasks efficiently while maintaining accuracy and professionalism.</li>
-            <li>Worked effectively with team members to achieve daily operational goals.</li>
+            <li><strong>Languages:</strong> Russian (Native), English (Professional)</li>
+            <li><strong>Interests:</strong> Bicycle sport, Designing</li>
           </ul>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section">
-        <h2>Education</h2>
-
-        <div class="item">
-          <div class="item-header">
-            <span class="item-title">National University of Oil and Gas (Gubkin University)</span>
-            <span class="item-date">2023 – 2027</span>
-          </div>
-          <div class="item-subtitle">Bachelor of Science in Oil and Gas Business (Major: Petroleum Products and Gas Supply)</div>
-          <ul>
-            <li>Current GPA: 4.3</li>
-          </ul>
-        </div>
-
-        <div class="item">
-          <div class="item-header">
-            <span class="item-title">National University of Oil and Gas (Gubkin University)</span>
-            <span class="item-date">2025 – 2027</span>
-          </div>
+    <section style="margin-bottom: 0;">
+      <h2>References</h2>
+      <p style="font-size: 14.5px;">
+        <strong>Gorohova Nataliya Vyacheslavovna</strong> — Associate Professor of Modern Language Department, Gubkin University
+      </p>
+    </section>
+  </div>
+</body>
+</html>
